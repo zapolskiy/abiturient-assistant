@@ -1,0 +1,13 @@
+# .htaccess для OpenServer
+RewriteEngine On
+
+# Перенаправление всех запросов на index.php, кроме файлов
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^(.*)$ index.php [QSA,L]
+
+# Защита файлов данных
+<FilesMatch "^.*\.(json)$">
+    Order Allow,Deny
+    Deny from all
+</FilesMatch>
